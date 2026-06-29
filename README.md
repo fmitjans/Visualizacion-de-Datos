@@ -5,6 +5,9 @@ círculo representa a un astronauta: puedes agruparlos por género, servicio
 militar o país, resaltar los distintos programas espaciales y hacer clic en
 cualquier astronauta para ver su biografía.
 
+Este proyecto fue llevado a cabo el año 2021 para el ramo IIC2026 - Visualización de Información, y quedó en el Salón de la Fama del semestre:
+https://puc-infovis.github.io/version-2021/salon_de_la_fama.html
+
 ## Contenido del proyecto
 
 - `main.html` — página principal (punto de entrada).

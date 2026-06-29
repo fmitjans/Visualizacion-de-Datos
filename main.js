@@ -127,7 +127,7 @@ const missions = bio.append("p").attr("class", "info-text")
 const death = bio.append("p").attr("class", "info-text")
 
 div_creditos = div_vertical.append("div").attr("class", "div-creditos")
-div_creditos.append("text").attr("class", "creditos").text("July 2024 - Made by Felipe Mitjans Prieto  -  felipemitjansp@gmail.com")
+div_creditos.append("text").attr("class", "creditos").text("July 2021 - Made by Felipe Mitjans Prieto  -  felipemitjansp@gmail.com")
 div_creditos.append("br")
 div_creditos.append("text").attr("class", "creditos").text("Data from ")
 div_creditos.append("a").attr("class", "creditos")
