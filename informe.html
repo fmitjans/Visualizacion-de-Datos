@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+    
+  <head>
+    <meta charset="utf-8">
+    <title> Informe </title>
+    <link rel="stylesheet" href="style2.css">
+  </head>
+
+  <body>
+    <h1>Informe Examen</h1>
+    <h3>IIC2026 - Visualización de Información</h3>
+    <h3>Felipe Mitjans</h3>
+    <h2>1. Caracterización de Dominio</h2>
+    <p>
+      La herramienta creada pretende mostrar al usuario información sobre astronautas que han trabajado en la NASA a lo largo de
+      los años. Junto con mostrar cada astronauta individualmente, éstos se pueden filtrar por características demográficas o 
+      por las misiones en las que participaron.
+    </p>
+    <p>
+      Los datos usados vienen de uno de los datasets predeterminados que se dieron como opción: Datos de astronautas de la NASA.
+      El <span class="italics"> dataset</span>, sacado de Kaggle, contiene información sobre 357 astronautas pertenecientes a
+      la <span class="italics">National Aeronautics and Space Administration</span>. El dataset original tiene 18 atrbutos para cada astronauta, tales como
+      lugar de nacimiento, misiones, horas en vuelo, estudios, etc. Para simplificar la visualización final, se derivaron algunos 
+      atributos nuevos a partir de los originales; por ejemplo, del atributo "Military Branch", se creo un nuevo atrubuto, más simple,
+      que indica si un astronauto pertenece a alguna rama del ejército o no.
+    </p>
+    <p>
+      El usuario potencial de esta herramienta es alguien que conoce a la NASA y ha escuchado sobre alguno de sus programas más
+      importantes. Además se mantuvo el idioma original del dataset, por lo que se espera que el usuario maneje el inglés.
+      El uso esperado de esta herramienta es para conocer la composición demográfica de estos astronautas (dónde nacieron,
+      sus géneros, sus carreras), así como las características de los astronautas que participaron en cada programa de la agencia.
+      También a partir de el estado de los astronautas (activo, retirado, etc), se espera que se pueda descubrir una evolución en
+      el tiempo en la agencia.
+    </p>
+
+    <h2>2. Abstracción de datos y tareas</h2>
+    <h3>Tareas:</h3>
+    <ul>
+      <li><b>Descubrir</b> patrones demográficos y su evolución en el tiempo sobre los astronautas que trabajan en la NASA</li>
+      <li><b>Sondear</b> los astronautas de cada grupo</li>
+      <li><b>Consultar</b> para cada proyecto de la NASA qué astronautas participaron y cuál es su composición demográfica</li>
+    </ul>
+    <h3>Datos</h3>
+    <p>Los datos usados en la herramienta son:</p>
+    <ul>
+      <li>Astronauta: dato de tipo ítem que significa que éste astronauta es de la NASA.</li>
+      <li>Name: en general es un atributo de tipo categórico. Para esta visualización se usa como llave ya 
+        que en el dataset no hay dos astronautas con el mismo nombre.
+      </li>
+      <li>Status: atributo de tipo categórico. Es esta visualización se usó además como dato ordenado, ya que un
+        astronauta retirado o fallecido probablemente participó en misiones antes que un astronauta que ahora cumple
+        tareas de gestión, y éste probablemente tuvo una carrera anterior al astronauta que ahora está activo.
+      </li>
+      <li>Gender: atributo de tipo categórico</li>
+      <li>Country: atributp de tipo categórico</li>
+      <li>Military: si un astronauta es miembro de las fuerzas armadas o no. Atributo de tipo categórico</li>
+      <li>Missions: dato de tipo ítem. Corresponde a las misiones en las que participó cada astronauta</li>
+      <li>Program: dato de tipo ítem. Cada misión corresponde a un programa</li>
+      <li>Lugar de nacimiento, estudios y rama del ejército. Atributos de tipo categórico</li>
+      <li>Fecha de nacimiento, atributo ordinal</li>
+      <li>Horas de vuelo, atributo de tipo ordenado y cuantitativo</li>
+    </ul>
+    <h2>Codificación visual y de interacción</h2>
+    <p>La marca principal de la herramienta son los círculos que representan a los astronautas. Son marcas de indentidad y están
+      presentes en todo momento, de forma que se pueda saber qué astronautas componen cada categoría.
+    </p>
+    <p>El atributo status se codificó como color. Es el único atributo que usa esta marca para que se pueda ver en conjunto con
+      otros atributos. Esto permite ver una evolución en el tiempo al ver, por ejemplo, las categorías de género y ver si hay
+      diferencias entre los astronautas retirados y los activos. O al ver una programa poder intuir su duración en el tiempo 
+      y sus resultados
+    </p>
+    <p>Para los atributos de género, military y país se decidió usar separación en regiones categóricas. Esto ofrece la ventaja
+      de poder sondear los astronautas individuales en todo momento. Si se hubiera optado por ejemplo en gráficos agregados, se 
+      habría perdido la individualidad de cada astronauta. Se mantuvieron las mismas alturas para cada sección de forma que 
+      las bases de cada región representaran la cantidad de gente. De esta forma se busca mantener el largo como un mejor canal que el
+      área para representar cantidades
+    </p>
+    <p>Para los programas no se puede usar separación espacial porque varios astronautas praticiparon de más de un programa. Por 
+      esto se recurrió al énfasis para separar a los astronautas de cada programa. La marca utilizada es la opacidad de los círculos,
+      y se permite filtrar por varos programas al mismo tiempo. Se tomó la desición de usar los programas en lugar de las misiones
+      porque había decenas de misiones, lo que dificultaba la visualizazción si aportar mucha información.
+    </p>
+    <p>Para el resto de la información, que es más detallada, se optó por mostrarla como texto y ocultarla hasta que se seleccionara
+      cada astronauta individualmente.
+    </p>
+  </body>
+</html>
